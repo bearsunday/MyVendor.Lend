@@ -45,6 +45,10 @@
             "@setup",
             "@composer bin all install --ansi"
         ],
+        "post-update-cmd": [
+            "@setup",
+            "@composer bin all install --ansi"
+        ],
         "setup": "php bin/setup.php",
         "fake": "php bin/gen-fake.php",
         "schema": "php bin/gen-schemas.php",
