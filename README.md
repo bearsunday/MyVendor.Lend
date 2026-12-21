@@ -1,0 +1,51 @@
+# MyVendor.Lend
+
+## Description
+
+A personal record of things you lent and who you lent them to, so you remember to get them back.
+One person uses it, without login. The list shows the loans not yet returned first, the oldest first, 20 to a page.
+The stories and their rules are in [stories.md](stories.md).
+
+**[Try it in your browser](https://bearsunday.github.io/MyVendor.Lend/play/)** — PHP compiled to WebAssembly runs the app, and the data stays in your browser. [Reset](https://bearsunday.github.io/MyVendor.Lend/play/?reset) puts the sample data back. The [site](https://bearsunday.github.io/MyVendor.Lend/) also has the Story Docs, the API docs and the ALPS diagram.
+
+## Setup
+
+Requires PHP 8.5 or later and Composer.
+
+```bash
+composer install
+composer sqlite:up    # var/db/lend.sqlite3 with sample loans
+```
+
+## Usage
+
+```bash
+composer serve        # http://127.0.0.1:8080/ on var/db/lend.sqlite3
+composer serve:fake   # http://127.0.0.1:8081/ on the Fake data in var/fake, today fixed to 2026-12-15
+composer tests        # coding standard, static analysis and the tests
+```
+
+`composer serve` sets `LEND_ALLOWED_ORIGIN`, which turns on the same-origin check of the page forms; set it to your origin when you serve the app elsewhere. `LEND_DB_DSN` chooses another database.
+
+The browser demo is built from `app.phar`: `composer sqlite:wasm`, `composer install --no-dev --no-scripts`, `composer compile:wasm`, then `npm ci && npm run smoke && npm run build` in `wasm/`. `.github/workflows/pages.yml` does this and publishes the site.
+
+`composer run-script --list` shows the other commands.
+
+## Documentation
+
+| What | Where |
+|---|---|
+| Stories and rules | [stories.md](stories.md) |
+| Flows, one per story | [tags.html](tags.html) |
+| Vocabulary (ALPS) | [alps.json](alps.json); `asd --label title alps.json` draws it as `alps.html` |
+| How each rule is built | [kata.md](kata.md) |
+| Wireframes | [mock/html/](mock/html/) |
+| Fake data and JSON Schemas | `var/fake/`, `var/json_schema/` (`composer fake`, `composer schema`) |
+| Recorded runs of the stories | `tests/Story/golden/`; `composer story:accept` after reading `var/tmp/story-received/` |
+| Story Docs | `composer story:docs` generates `docs/stories/` (run `./vendor/bin/story-screens` first for the screenshots) |
+
+## Links
+
+- [BEAR.Sunday](https://bearsunday.github.io/)
+- [BEAR.Kata](https://github.com/bearsunday/BEAR.Kata) — implementation patterns with source and tests
+- [Building an app from user stories](https://github.com/bearsunday/BEAR.Kata/blob/1.x/docs/ja/story-driven.md) (Japanese)

@@ -1,0 +1,40 @@
+link_request get 'app://self/loans#link=self:goLoan,self:doUpdateLoan'
+├── uri: app://self/loans
+├── method: GET
+├── links[0]: self:goLoan
+├── links[1]: self:doUpdateLoan
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/loan-update?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3&borrowerName=%E7%94%B0%E4%B8%AD+%E4%B8%80%E9%83%8E%E3%81%95%E3%82%93'
+│   ├── uri: app://self/loan-update
+│   ├── method: PUT
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── params.borrowerName: 田中 一郎さん
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

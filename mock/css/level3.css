@@ -1,0 +1,107 @@
+/* level3.css — Production quality */
+/* Selectors are elements and ALPS descriptor ids only. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f5;
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --border: #e4e4e0;
+  --accent: #2f6f8f;
+  --accent-weak: #e3f0f6;
+  --action: #1f1f1f;
+  --on-action: #ffffff;
+  --waiting: #b35c00;
+  --waiting-weak: #fff1e0;
+  --back: #1a7f37;
+  --back-weak: #dcf5e3;
+  --danger: #c92a2a;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.3; }
+
+body > header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem max(1.5rem, calc((100% - 60rem) / 2 + 1.5rem));
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+body > header > a { color: var(--text); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+body > header > nav { margin-left: auto; }
+body > header > nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+body > footer { max-width: 60rem; margin: 0 auto; padding: 1rem 1.5rem 2rem; color: var(--muted); font-size: 0.8rem; }
+
+form {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+form label { display: block; margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+form input[type="text"], form input[type="date"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+}
+button {
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--action);
+  color: var(--on-action);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.doDeleteLoan { background: transparent; border: 0; padding: 0; }
+.doDeleteLoan button { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+.doReturnLoan button { background: var(--back); }
+.doUndoReturn button { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th { text-align: left; font-size: 0.8rem; color: var(--muted); font-weight: 600; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); }
+td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.goLoan { font-weight: 600; text-decoration: none; }
+.returned {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: var(--waiting-weak);
+  color: var(--waiting);
+}
+.returned[data-returned="true"] { background: var(--back-weak); color: var(--back); }
+.noLoan { padding: 2rem; text-align: center; color: var(--muted); background: var(--surface); border-radius: var(--radius); }
+
+dl { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+dt { color: var(--muted); font-size: 0.9rem; }
+dd { margin: 0; }
+dl > div { display: contents; }
+
+main nav { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1rem; color: var(--muted); }
+td { white-space: nowrap; }
+td:first-child { white-space: normal; }

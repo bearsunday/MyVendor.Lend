@@ -1,0 +1,29 @@
+{
+    "loanId": "d21c8423-da0c-449f-bf46-26ba6cf2cc55",
+    "itemName": "電動ドリル",
+    "borrowerName": "高橋さん",
+    "lentOn": "2026-12-15",
+    "returned": true,
+    "returnedOn": "2026-12-15",
+    "_links": {
+        "self": {
+            "href": "/loan?loanId=d21c8423-da0c-449f-bf46-26ba6cf2cc55"
+        },
+        "goLoanIndex": {
+            "href": "/loans",
+            "title": "一覧を見る"
+        },
+        "doUpdateLoan": {
+            "href": "/loan-update?loanId=d21c8423-da0c-449f-bf46-26ba6cf2cc55",
+            "title": "記録を直す"
+        },
+        "doUndoReturn": {
+            "href": "/loan-undo-return?loanId=d21c8423-da0c-449f-bf46-26ba6cf2cc55",
+            "title": "印を外す"
+        },
+        "doDeleteLoan": {
+            "href": "/loan-delete?loanId=d21c8423-da0c-449f-bf46-26ba6cf2cc55",
+            "title": "記録を消す"
+        }
+    }
+}

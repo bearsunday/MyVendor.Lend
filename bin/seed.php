@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Fills the migrated loans table from var/fake/loan.jsonl, the data FakeSqlQuery serves.
+ *
+ * Usage: php bin/seed.php
+ */
+
+use Doctrine\DBAL\Connection;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$conn = require dirname(__DIR__) . '/migrations-db.php';
+assert($conn instanceof Connection);
+
+$loans = array_map(
+    static fn (string $line) => json_decode($line, true, 512, JSON_THROW_ON_ERROR),
+    file(dirname(__DIR__) . '/var/fake/loan.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES),
+);
+foreach ($loans as $row) {
+    $conn->insert('loans', [
+        'id' => $row['loanId'],
+        'item_name' => $row['itemName'],
+        'borrower_name' => $row['borrowerName'],
+        'lent_on' => $row['lentOn'],
+        'returned_on' => $row['returnedOn'],
+    ]);
+}
+
+fwrite(STDOUT, sprintf("Seeded %d loans.\n", count($loans)));

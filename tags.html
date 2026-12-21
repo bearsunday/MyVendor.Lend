@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>貸した物の記録 タグ語彙</title></head>
+<body>
+  <h1>貸した物の記録 タグ語彙</h1>
+  <p><a href="alps.json"><code>alps.json</code></a> の <code>tag</code> で使うタグの定義。形式は asd の <a href="https://github.com/alps-asd/app-state-diagram/blob/v2.4.0/docs/tag-vocabulary.md">ALPS Tag Vocabulary</a> で、各タグは <code>&lt;dt&gt;</code> の <code>id</code> である。</p>
+
+  <section data-facet="actor">
+    <h2>使う人（<code>actor-*</code>）</h2>
+    <dl>
+      <dt id="actor-user">利用者</dt><dd>自分が貸した物を記録し、返してもらったかを管理する。使うのは 1 人。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="flow">
+    <h2>ストーリー（<code>flow-*</code>）</h2>
+    <p>利用者が 1 つの目的を果たすまでにたどる遷移のまとまり。途中で断られる場合も含む。</p>
+    <dl>
+      <dt id="flow-user-keep-loan" data-actor="user" data-spans="feature-loan">貸したことを残す</dt>
+      <dd>利用者が、貸した物と相手と貸した日を書いて記録する。
+        <p data-role="goal">貸した物が、まだ返してもらっていない物として残っている。</p>
+        <p data-role="evidence">新しい記録に物の名前・相手の名前・貸した日が出て、返してもらった日は空である。貸した日を書かなければ今日になる。名前が空や 51 文字以上、貸した日が明日以降なら断られる。</p>
+      </dd>
+      <dt id="flow-user-chase-unreturned" data-actor="user" data-spans="feature-loan">まだ返してもらっていない物から声をかける</dt>
+      <dd>利用者が一覧を開き、長く貸したままの物を見つけて開く。
+        <p data-role="goal">声をかける相手が、一覧の上から分かる。</p>
+        <p data-role="evidence">一覧では、まだ返してもらっていない物が貸した日の古い順に先に並び、返してもらった物はそのあとに返してもらった日の新しい順に並ぶ。1 ページは 20 件まで。</p>
+      </dd>
+      <dt id="flow-user-mark-returned" data-actor="user" data-spans="feature-loan feature-return">返してもらった印をつける</dt>
+      <dd>利用者が、返してもらった物に印をつける。印のついた物にもう一度つけても何も変わらない。
+        <p data-role="goal">返してもらった物が、まだの物と分かれている。</p>
+        <p data-role="evidence">印をつけた記録に今日の日付が返してもらった日として出る。もう一度つけても、その日付は最初のまま。</p>
+      </dd>
+      <dt id="flow-user-undo-returned" data-actor="user" data-spans="feature-loan feature-return">間違えた印を外す</dt>
+      <dd>利用者が、間違えてつけた印を外す。
+        <p data-role="goal">まだ返してもらっていない物が、見落とされずに残っている。</p>
+        <p data-role="evidence">印を外した記録から返してもらった日が消え、一覧ではまだの物の側に並ぶ。</p>
+      </dd>
+      <dt id="flow-user-correct-loan" data-actor="user" data-spans="feature-loan">書き間違いを直す</dt>
+      <dd>利用者が、物の名前・相手の名前・貸した日を直す。
+        <p data-role="goal">記録が、実際に貸した物と相手と日に合っている。</p>
+        <p data-role="evidence">直した項目は新しい値で出て、直さなかった項目と返してもらったかどうかは前のまま。名前が空や 51 文字以上、貸した日が明日以降なら断られる。</p>
+      </dd>
+      <dt id="flow-user-remove-loan" data-actor="user" data-spans="feature-loan">要らない記録を消す</dt>
+      <dd>利用者が、要らなくなった記録を 1 件消す。
+        <p data-role="goal">一覧に、要る記録だけが残っている。</p>
+        <p data-role="evidence">消した記録は一覧に出ず、開くと「その記録は見つかりません。」と出る。</p>
+      </dd>
+    </dl>
+  </section>
+
+  <section data-facet="feature">
+    <h2>機能（<code>feature-*</code>）</h2>
+    <p>図を絞るための機能のまとまり。状態を変える遷移は、ちょうど 1 つの機能に属する。</p>
+    <dl>
+      <dt id="feature-loan">貸した記録</dt><dd>一覧と 1 件の記録、記録の作成・変更・削除。</dd>
+      <dt id="feature-return">返してもらった印</dt><dd>返してもらった印をつける・外す。</dd>
+    </dl>
+  </section>
+</body>
+</html>

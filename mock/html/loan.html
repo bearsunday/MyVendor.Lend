@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>貸した記録 - 貸した物の記録</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <a href="loanindex.html">貸した物の記録</a>
+    <nav>
+      <a href="loanindex.html" class="goLoanIndex" title="一覧を見る">一覧を見る</a>
+    </nav>
+  </header>
+  <main>
+    <article class="Loan">
+      <span class="loanId" hidden>bdabe9fc-4307-4fae-a022-38cd8c5067a3</span>
+      <h1 class="itemName">たこ焼き器</h1>
+      <dl>
+        <div><dt>相手の名前</dt><dd class="borrowerName">田中さん</dd></div>
+        <div><dt>貸した日</dt><dd><time class="lentOn" datetime="2026-08-22">2026-08-22</time></dd></div>
+        <div><dt>返してもらったか</dt><dd><span class="returned" data-returned="false">まだ</span></dd></div>
+      </dl>
+
+      <form method="get" action="loan-returned.html" class="doReturnLoan">
+        <input type="hidden" name="loanId" value="bdabe9fc-4307-4fae-a022-38cd8c5067a3" class="loanId">
+        <button type="submit" title="返してもらった印をつける">返してもらった印をつける</button>
+      </form>
+
+      <form method="get" action="loan.html" class="doUpdateLoan">
+        <input type="hidden" name="loanId" value="bdabe9fc-4307-4fae-a022-38cd8c5067a3" class="loanId">
+        <label>物の名前 <input type="text" name="itemName" value="たこ焼き器" class="itemName" maxlength="50" required></label>
+        <label>相手の名前 <input type="text" name="borrowerName" value="田中さん" class="borrowerName" maxlength="50" required></label>
+        <label>貸した日 <input type="date" name="lentOn" value="2026-08-22" class="lentOn" max="2026-12-15"></label>
+        <button type="submit" title="記録を直す">記録を直す</button>
+      </form>
+
+      <form method="get" action="loanindex.html" class="doDeleteLoan">
+        <input type="hidden" name="loanId" value="bdabe9fc-4307-4fae-a022-38cd8c5067a3" class="loanId">
+        <button type="submit" title="記録を消す">記録を消す</button>
+      </form>
+    </article>
+  </main>
+  <footer>Mock generated from ALPS profile: 貸した物の記録</footer>
+</body>
+</html>

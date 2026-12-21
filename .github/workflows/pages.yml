@@ -1,0 +1,117 @@
+name: Pages
+
+on:
+  push:
+    branches: [1.x]
+  pull_request:
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'alps.json'
+      - 'apidoc.xml'
+      - 'bin/**'
+      - 'composer.json'
+      - 'docs/**'
+      - 'migrations.php'
+      - 'migrations-db.php'
+      - 'public/**'
+      - 'src/**'
+      - 'stories.md'
+      - 'tags.html'
+      - 'templates/**'
+      - 'tests/**'
+      - 'var/**'
+      - 'wasm/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, pdo_sqlite
+          coverage: none
+          tools: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: wasm/package-lock.json
+      - name: Install the app
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: API and HTML stories over HTTP
+        run: |
+          composer sqlite:test
+          ./vendor/bin/phpunit --filter 'HttpStoryTest|HtmlStoryTest'
+      - name: Japanese fonts for the screenshots
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Screenshots of the story screens
+        run: ./vendor/bin/story-screens
+      # docs/ is the site root, so the stories in docs/storydoc link the diagram as ../alps.html.
+      # story-docs shows alps.svg, and on each story the alps.<flow>.svg of its flow-* tag.
+      - name: Draw the ALPS state diagrams
+        run: |
+          asd() { npx --yes --package=@alps-asd/app-state-diagram@^2 asd "$@"; }
+          asd --label title -o docs/alps.html alps.json
+          asd -f svg --label title -o docs/alps.svg alps.json
+          for flow in $(jq -r '[.. | objects | .tag? // empty | splits(" +")] | unique[] | select(startswith("flow-"))' alps.json); do
+            asd -f svg --label title --tag "$flow" -o "docs/alps.$flow.svg" alps.json
+          done
+          cp alps.json tags.html docs/
+      - name: Story Docs with the logs and the screenshots
+        run: ./vendor/bin/story-docs --alps=docs --out=docs/storydoc
+      # As BEAR.ApiDoc's reusable workflow does, with the ALPS diagram the API docs link as alps.html beside them.
+      - name: API docs
+        run: |
+          ./vendor/bin/apidoc
+          npx --yes @redocly/cli@2 build-docs docs/apidoc/openapi.json -o docs/apidoc/openapi.html
+          cp docs/alps.html docs/apidoc/alps.html
+      - name: Compile the app into app.phar
+        run: |
+          composer sqlite:wasm
+          composer install --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
+          composer compile:wasm
+      - name: Run app.phar in PHP WebAssembly and bundle it for the browser
+        working-directory: wasm
+        run: |
+          npm ci
+          npm run smoke
+          npm run build
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: docs
+      - name: Build the site
+        working-directory: docs
+        run: bundle exec jekyll build --destination ../_site --baseurl "/${{ github.event.repository.name }}"
+        env:
+          JEKYLL_ENV: production
+      - name: Add the app that runs in the browser
+        run: cp -R wasm/dist _site/play
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/1.x'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

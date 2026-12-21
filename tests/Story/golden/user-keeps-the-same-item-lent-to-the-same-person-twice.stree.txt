@@ -1,0 +1,67 @@
+link_request get 'app://self/loans#link=self:doCreateLoan,self:goLoanIndex,self:doCreateLoan,self:goLoanIndex'
+├── uri: app://self/loans
+├── method: GET
+├── links[0]: self:doCreateLoan
+├── links[1]: self:goLoanIndex
+├── links[2]: self:doCreateLoan
+├── links[3]: self:goLoanIndex
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/loans?itemName=%E3%83%9B%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88&borrowerName=%E9%AB%98%E6%A9%8B%E3%81%95%E3%82%93&lentOn=2026-12-10'
+│   ├── uri: app://self/loans
+│   ├── method: POST
+│   ├── params.itemName: ホットプレート
+│   ├── params.borrowerName: 高橋さん
+│   ├── params.lentOn: 2026-12-10
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 201
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=00000000-0000-4000-8000-000000000001'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: 00000000-0000-4000-8000-000000000001
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/loans?itemName=%E3%83%9B%E3%83%83%E3%83%88%E3%83%97%E3%83%AC%E3%83%BC%E3%83%88&borrowerName=%E9%AB%98%E6%A9%8B%E3%81%95%E3%82%93&lentOn=2026-12-10'
+│   ├── uri: app://self/loans
+│   ├── method: POST
+│   ├── params.itemName: ホットプレート
+│   ├── params.borrowerName: 高橋さん
+│   ├── params.lentOn: 2026-12-10
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 201
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=00000000-0000-4000-8000-000000000002'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: 00000000-0000-4000-8000-000000000002
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

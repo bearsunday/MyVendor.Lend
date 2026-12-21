@@ -1,0 +1,17 @@
+{
+    "name": "bear/qatools",
+    "description": "QA tools",
+    "require-dev": {
+        "bear/coding-standard": "^0.2",
+        "phpmd/phpmd": "^3.0",
+        "phpstan/phpstan": "^2.3",
+        "vimeo/psalm": "^7.3",
+        "phpstan/phpstan-phpunit": "^2.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "composer/package-versions-deprecated": true
+        }
+    }
+}

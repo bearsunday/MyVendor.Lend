@@ -1,0 +1,16 @@
+# Builds the Pages site of .github/workflows/pages.yml: the index, the Story Docs in docs/storydoc, the API docs in
+# docs/apidoc, and the ALPS diagram, alps.json and tags.html that the workflow puts here. The demo goes in play/.
+title: 貸した物の記録 (MyVendor.Lend)
+markdown: kramdown
+highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

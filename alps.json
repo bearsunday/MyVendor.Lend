@@ -1,0 +1,55 @@
+{
+  "$schema": "https://alps-io.github.io/schemas/alps.json",
+  "alps": {
+    "title": "貸した物の記録",
+    "doc": {"value": "誰に何を貸したかを記録し、まだ返してもらっていない物を先に見る。使うのは 1 人です。"},
+    "link": [{"rel": "tag", "href": "tags.html"}],
+    "descriptor": [
+      {"id": "loanId", "title": "記録の番号", "def": "https://schema.org/identifier"},
+      {"id": "itemName", "title": "物の名前", "def": "https://schema.org/name", "doc": {"value": "必ず書く。50 文字まで。"}},
+      {"id": "borrowerName", "title": "相手の名前", "def": "https://schema.org/name", "doc": {"value": "必ず書く。50 文字まで。利用者だけが見る。"}},
+      {"id": "lentOn", "title": "貸した日", "doc": {"value": "日付だけ。書かなければ今日。明日より先の日は選べない。"}},
+      {"id": "returned", "title": "返してもらったか"},
+      {"id": "returnedOn", "title": "返してもらった日", "doc": {"value": "印をつけた日（日本の日付）。まだなら空。"}},
+      {"id": "page", "title": "ページ番号"},
+      {"id": "lastPage", "title": "最後のページ番号"},
+      {"id": "noLoan", "title": "記録がないときの文", "doc": {"value": "記録が 1 件もないとき、一覧に「まだ記録はありません。」と出す。"}},
+
+      {"id": "LoanIndex", "title": "貸した物の一覧", "doc": {"value": "まだ返してもらっていない物が貸した日の古い順に先、返してもらった物は返してもらった日の新しい順に後ろ。1 ページ 20 件。"}, "descriptor": [
+        {"href": "#loanId"},
+        {"href": "#itemName"},
+        {"href": "#borrowerName"},
+        {"href": "#lentOn"},
+        {"href": "#returned"},
+        {"href": "#returnedOn"},
+        {"href": "#page"},
+        {"href": "#lastPage"},
+        {"href": "#noLoan"},
+        {"href": "#goLoan"},
+        {"href": "#doCreateLoan"},
+        {"href": "#goLoanIndex"}
+      ]},
+      {"id": "Loan", "title": "貸した記録", "descriptor": [
+        {"href": "#loanId"},
+        {"href": "#itemName"},
+        {"href": "#borrowerName"},
+        {"href": "#lentOn"},
+        {"href": "#returned"},
+        {"href": "#returnedOn"},
+        {"href": "#doUpdateLoan"},
+        {"href": "#doReturnLoan"},
+        {"href": "#doUndoReturn"},
+        {"href": "#doDeleteLoan"},
+        {"href": "#goLoanIndex"}
+      ]},
+
+      {"id": "goLoanIndex", "type": "safe", "rt": "#LoanIndex", "title": "一覧を見る", "doc": {"value": "page で次のページへ移る。"}, "tag": "actor-user feature-loan flow-user-chase-unreturned flow-user-undo-returned flow-user-remove-loan", "descriptor": [{"href": "#page"}]},
+      {"id": "goLoan", "type": "safe", "rt": "#Loan", "title": "記録を開く", "tag": "actor-user feature-loan flow-user-chase-unreturned flow-user-mark-returned flow-user-undo-returned flow-user-correct-loan flow-user-remove-loan", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doCreateLoan", "type": "unsafe", "rt": "#Loan", "title": "貸したことを記録する", "doc": {"value": "まだ返してもらっていない記録を 1 件作る。同じ物と相手の記録があっても作れる。"}, "tag": "actor-user feature-loan flow-user-keep-loan", "descriptor": [{"href": "#itemName"}, {"href": "#borrowerName"}, {"href": "#lentOn"}]},
+      {"id": "doUpdateLoan", "type": "idempotent", "rt": "#Loan", "title": "記録を直す", "doc": {"value": "送らなかった項目は元のまま。返してもらったかどうかは変わらない。"}, "tag": "actor-user feature-loan flow-user-correct-loan", "descriptor": [{"href": "#loanId"}, {"href": "#itemName"}, {"href": "#borrowerName"}, {"href": "#lentOn"}]},
+      {"id": "doReturnLoan", "type": "idempotent", "rt": "#Loan", "title": "返してもらった印をつける", "doc": {"value": "今日を返してもらった日にする。繰り返しても日は変わらない。"}, "tag": "actor-user feature-return flow-user-mark-returned flow-user-undo-returned", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doUndoReturn", "type": "idempotent", "rt": "#Loan", "title": "印を外す", "doc": {"value": "返してもらった日を消す。印のない物では何も変わらない。"}, "tag": "actor-user feature-return flow-user-undo-returned", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doDeleteLoan", "type": "idempotent", "rt": "#LoanIndex", "title": "記録を消す", "doc": {"value": "消した記録は戻せない。"}, "tag": "actor-user feature-loan flow-user-remove-loan", "descriptor": [{"href": "#loanId"}]}
+    ]
+  }
+}

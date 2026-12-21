@@ -1,0 +1,24 @@
+{
+    "page": 1,
+    "lastPage": 1,
+    "loans": [],
+    "_links": {
+        "self": {
+            "href": "/loans?page=1"
+        },
+        "goLoanIndex": {
+            "href": "/loans{?page}",
+            "templated": true,
+            "title": "一覧を見る"
+        },
+        "goLoan": {
+            "href": "/loan{?loanId}",
+            "templated": true,
+            "title": "記録を開く"
+        },
+        "doCreateLoan": {
+            "href": "/loans",
+            "title": "貸したことを記録する"
+        }
+    }
+}

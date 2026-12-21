@@ -1,0 +1,29 @@
+{
+    "loanId": "bdabe9fc-4307-4fae-a022-38cd8c5067a3",
+    "itemName": "たこ焼き器",
+    "borrowerName": "田中さん",
+    "lentOn": "2026-08-22",
+    "returned": false,
+    "returnedOn": null,
+    "_links": {
+        "self": {
+            "href": "/loan?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3"
+        },
+        "goLoanIndex": {
+            "href": "/loans",
+            "title": "一覧を見る"
+        },
+        "doUpdateLoan": {
+            "href": "/loan-update?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3",
+            "title": "記録を直す"
+        },
+        "doReturnLoan": {
+            "href": "/loan-return?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3",
+            "title": "返してもらった印をつける"
+        },
+        "doDeleteLoan": {
+            "href": "/loan-delete?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3",
+            "title": "記録を消す"
+        }
+    }
+}

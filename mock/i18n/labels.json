@@ -1,0 +1,21 @@
+{
+  "_comment": "Labels of the pages. Keys are ALPS descriptor ids.",
+  "loanId": "記録の番号",
+  "itemName": "物の名前",
+  "borrowerName": "相手の名前",
+  "lentOn": "貸した日",
+  "returned": "返してもらったか",
+  "returnedOn": "返してもらった日",
+  "page": "ページ番号",
+  "lastPage": "最後のページ番号",
+  "noLoan": "記録がないときの文",
+  "LoanIndex": "貸した物の一覧",
+  "Loan": "貸した記録",
+  "goLoanIndex": "一覧を見る",
+  "goLoan": "記録を開く",
+  "doCreateLoan": "貸したことを記録する",
+  "doUpdateLoan": "記録を直す",
+  "doReturnLoan": "返してもらった印をつける",
+  "doUndoReturn": "印を外す",
+  "doDeleteLoan": "記録を消す"
+}

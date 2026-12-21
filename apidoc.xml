@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<apidoc
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="./vendor/bear/api-doc/apidoc.xsd">
+    <appName>MyVendor\Lend</appName>
+    <scheme>app</scheme>
+    <docDir>docs/apidoc</docDir>
+    <format>html,openapi,llms,bindings</format>
+    <title>MyVendor.Lend API</title>
+    <description>A personal record of things lent and who borrowed them; the loans not yet returned come first.</description>
+    <alps>alps.json</alps>
+</apidoc>
