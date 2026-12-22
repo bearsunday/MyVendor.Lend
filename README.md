@@ -36,13 +36,13 @@ The browser demo is built from `app.phar`: `composer sqlite:wasm`, `composer ins
 | What | Where |
 |---|---|
 | Stories and rules | [stories.md](stories.md) |
-| Flows, one per story | [tags.html](tags.html) |
-| Vocabulary (ALPS) | [alps.json](alps.json); `asd --label title alps.json` draws it as `alps.html` |
+| Flows, one per story | [Flows](https://bearsunday.github.io/MyVendor.Lend/tags.html), from `tags.html` |
+| Vocabulary (ALPS) | [ALPS diagram](https://bearsunday.github.io/MyVendor.Lend/alps.html), drawn from [alps.json](alps.json) with `asd --label title alps.json` |
 | How each rule is built | [kata.md](kata.md) |
-| Wireframes | [mock/html/](mock/html/) |
+| Wireframes | [Wireframes](https://bearsunday.github.io/MyVendor.Lend/mock/), from `mock/html/` |
 | Fake data and JSON Schemas | `var/fake/`, `var/json_schema/` (`composer fake`, `composer schema`) |
 | Recorded runs of the stories | `tests/Story/golden/`; `composer story:accept` after reading `var/tmp/story-received/` |
-| Story Docs | `composer story:docs` generates `docs/stories/` (run `./vendor/bin/story-screens` first for the screenshots) |
+| Story Docs | [Story Docs](https://bearsunday.github.io/MyVendor.Lend/storydoc/); `composer story:docs` generates `docs/stories/` (run `./vendor/bin/story-screens` first for the screenshots) |
 
 ## Links
 

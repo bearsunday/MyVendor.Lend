@@ -1,5 +1,6 @@
 # Builds the Pages site of .github/workflows/pages.yml: the index, the Story Docs in docs/storydoc, the API docs in
-# docs/apidoc, and the ALPS diagram, alps.json and tags.html that the workflow puts here. The demo goes in play/.
+# docs/apidoc, and the ALPS diagram, alps.json, tags.html and the wireframes (docs/mock) that the workflow puts here.
+# The demo goes in play/.
 title: 貸した物の記録 (MyVendor.Lend)
 markdown: kramdown
 highlighter: rouge
