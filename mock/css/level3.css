@@ -105,3 +105,16 @@ dl > div { display: contents; }
 main nav { display: flex; gap: 1rem; align-items: center; justify-content: center; margin-top: 1rem; color: var(--muted); }
 td { white-space: nowrap; }
 td:first-child { white-space: normal; }
+
+/* Phone: one card per loan instead of five columns */
+@media (max-width: 640px) {
+  .LoanIndex thead { display: none; }
+  .LoanIndex table, .LoanIndex tbody { display: block; }
+  .LoanIndex tr { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+  .LoanIndex td { padding: 0; border: 0; white-space: normal; }
+  .LoanIndex td:empty { display: none; }
+  .LoanIndex td:nth-child(1) { font-size: 1.05rem; }
+  .LoanIndex td:nth-child(4) { grid-area: 1 / 2; }
+  .LoanIndex td[data-label] { grid-column: 1 / -1; font-size: 0.9rem; }
+  .LoanIndex td[data-label]::before { content: attr(data-label); display: inline-block; min-width: 8.5em; color: var(--muted); }
+}

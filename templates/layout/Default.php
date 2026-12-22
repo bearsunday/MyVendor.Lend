@@ -10,7 +10,7 @@
   <header>
     <a href="/loans">貸した物の記録</a>
     <nav>
-      <a href="/loans" class="goLoanIndex" title="一覧を見る">一覧を見る</a>
+      <a href="/loans" class="goLoanIndex" title="一覧を見る">一覧</a>
     </nav>
   </header>
   <main>
