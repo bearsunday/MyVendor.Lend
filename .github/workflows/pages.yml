@@ -13,6 +13,7 @@ on:
       - 'docs/**'
       - 'migrations.php'
       - 'migrations-db.php'
+      - 'mock/**'
       - 'public/**'
       - 'src/**'
       - 'stories.md'
@@ -67,6 +68,8 @@ jobs:
             asd -f svg --label title --tag "$flow" -o "docs/alps.$flow.svg" alps.json
           done
           cp alps.json tags.html docs/
+      - name: Wireframes
+        run: cp -R mock/html mock/css docs/mock/
       - name: Story Docs with the logs and the screenshots
         run: ./vendor/bin/story-docs --alps=docs --out=docs/storydoc
       # As BEAR.ApiDoc's reusable workflow does, with the ALPS diagram the API docs link as alps.html beside them.
@@ -74,7 +77,7 @@ jobs:
         run: |
           ./vendor/bin/apidoc
           npx --yes @redocly/cli@2 build-docs docs/apidoc/openapi.json -o docs/apidoc/openapi.html
-          cp docs/alps.html docs/apidoc/alps.html
+          cp docs/alps.html docs/alps.json docs/tags.html docs/apidoc/
       - name: Compile the app into app.phar
         run: |
           composer sqlite:wasm

@@ -35,6 +35,8 @@ phpunit.xml
 /docs/alps.*.svg
 /docs/alps.json
 /docs/tags.html
+/docs/mock/html/
+/docs/mock/css/
 /docs/Gemfile.lock
 /docs/vendor/
 /docs/.bundle/
