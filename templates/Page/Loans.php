@@ -32,10 +32,10 @@
       <?php foreach ($loans as $loan): ?>
       <tr>
         <td><span class="loanId" hidden>{{h $loan['loanId'] }}</span><a href="/loan?loanId={{h $loan['loanId'] }}" class="goLoan" title="記録を開く"><span class="itemName">{{h $loan['itemName'] }}</span></a></td>
-        <td class="borrowerName">{{h $loan['borrowerName'] }}</td>
-        <td><time class="lentOn" datetime="{{h $loan['lentOn'] }}">{{h $loan['lentOn'] }}</time></td>
+        <td class="borrowerName" data-label="相手">{{h $loan['borrowerName'] }}</td>
+        <td data-label="貸した日"><time class="lentOn" datetime="{{h $loan['lentOn'] }}">{{h $loan['lentOn'] }}</time></td>
         <td><span class="returned" data-returned="{{h $loan['returned'] ? 'true' : 'false' }}">{{h $loan['returned'] ? '返してもらった' : 'まだ' }}</span></td>
-        <td><?php if ($loan['returnedOn'] !== null): ?><time class="returnedOn" datetime="{{h $loan['returnedOn'] }}">{{h $loan['returnedOn'] }}</time><?php endif ?></td>
+        <td data-label="返してもらった日"><?php if ($loan['returnedOn'] !== null): ?><time class="returnedOn" datetime="{{h $loan['returnedOn'] }}">{{h $loan['returnedOn'] }}</time><?php endif ?></td>
       </tr>
       <?php endforeach ?>
     </tbody>
