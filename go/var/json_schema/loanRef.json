@@ -1,0 +1,16 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "LoanRef",
+    "description": "The loan a write made. Read its state with goLoan.",
+    "type": "object",
+    "required": [
+        "loanId"
+    ],
+    "properties": {
+        "loanId": {
+            "type": "string",
+            "description": "Loan ID",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "LoanIndex",
+    "description": "Loans not returned first by lentOn, then returned ones by returnedOn, newest first.",
+    "type": "object",
+    "required": [
+        "page",
+        "lastPage",
+        "loans"
+    ],
+    "properties": {
+        "page": {
+            "type": "integer",
+            "description": "Page number",
+            "minimum": 1
+        },
+        "lastPage": {
+            "type": "integer",
+            "description": "Last page number; 1 when there are no loans",
+            "minimum": 1
+        },
+        "loans": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+                "type": "object",
+                "required": [
+                    "loanId",
+                    "itemName",
+                    "borrowerName",
+                    "lentOn",
+                    "returned",
+                    "returnedOn"
+                ],
+                "properties": {
+                    "loanId": {
+                        "type": "string",
+                        "description": "Loan ID",
+                        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                    },
+                    "itemName": {
+                        "type": "string",
+                        "description": "What was lent",
+                        "minLength": 1,
+                        "maxLength": 50
+                    },
+                    "borrowerName": {
+                        "type": "string",
+                        "description": "Who borrowed it",
+                        "minLength": 1,
+                        "maxLength": 50
+                    },
+                    "lentOn": {
+                        "type": "string",
+                        "description": "Day it was lent",
+                        "format": "date"
+                    },
+                    "returned": {
+                        "type": "boolean",
+                        "description": "True when returnedOn is set"
+                    },
+                    "returnedOn": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Day it was marked returned (Asia/Tokyo); null until then",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

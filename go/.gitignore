@@ -1,0 +1,4 @@
+/bin/
+/.gocache/
+/.gomodcache/
+/var/db/*.sqlite3*

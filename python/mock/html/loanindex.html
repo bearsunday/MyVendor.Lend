@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>貸した物の一覧 - 貸した物の記録</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <a href="loanindex.html">貸した物の記録</a>
+    <nav>
+      <a href="loanindex.html" class="goLoanIndex" title="一覧を見る">一覧</a>
+    </nav>
+  </header>
+  <main>
+    <section class="LoanIndex">
+      <h1>貸した物の一覧</h1>
+      <form method="get" action="loan.html" class="doCreateLoan">
+        <label>物の名前 <input type="text" name="itemName" class="itemName" maxlength="50" required></label>
+        <label>相手の名前 <input type="text" name="borrowerName" class="borrowerName" maxlength="50" required></label>
+        <label>貸した日（空なら今日） <input type="date" name="lentOn" class="lentOn" max="2026-12-15"></label>
+        <button type="submit" title="貸したことを記録する">貸したことを記録する</button>
+      </form>
+      <table>
+        <thead>
+          <tr><th>物の名前</th><th>相手の名前</th><th>貸した日</th><th>返してもらったか</th><th>返してもらった日</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="loanId" hidden>bdabe9fc-4307-4fae-a022-38cd8c5067a3</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">たこ焼き器</span></a></td>
+            <td class="borrowerName" data-label="相手">田中さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-08-22">2026-08-22</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>a7f92b08-5d59-4a34-9b81-e553d85bd56e</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">漫画 1〜5 巻</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-08-26">2026-08-26</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>e1ec9c28-949c-480e-af2c-c040bf589f46</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">DVD「ローマの休日」</span></a></td>
+            <td class="borrowerName" data-label="相手">佐藤さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-08-31">2026-08-31</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>8bbdd232-076b-4e36-84f3-7b3fc5f82c82</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">折りたたみ自転車</span></a></td>
+            <td class="borrowerName" data-label="相手">伊藤さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-09-05">2026-09-05</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>2d0e71c7-9dcd-4ed6-a4fb-03f85ebdd927</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">ボードゲーム</span></a></td>
+            <td class="borrowerName" data-label="相手">伊藤さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-09-07">2026-09-07</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>f1a2f920-317a-4704-8de9-68e6fbf99828</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">ホットプレート</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-09-08">2026-09-08</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>f9911ad9-162b-40a1-90c9-67bd83e3f90d</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">一眼レフのレンズ</span></a></td>
+            <td class="borrowerName" data-label="相手">山本さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-09-21">2026-09-21</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>20c87747-330b-4ba1-8c20-5c2ff1f68996</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">脚立</span></a></td>
+            <td class="borrowerName" data-label="相手">渡辺さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-10-01">2026-10-01</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>f48007eb-0a87-45d7-bc3e-148a55f29a50</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">工具セット</span></a></td>
+            <td class="borrowerName" data-label="相手">中村さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-10-06">2026-10-06</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>5eec2151-436e-4434-9317-2f99f8d852fb</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">寝袋</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-10-09">2026-10-09</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>a2867814-eb48-48a6-9511-29832258a93b</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">モバイルバッテリー</span></a></td>
+            <td class="borrowerName" data-label="相手">渡辺さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-10-17">2026-10-17</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>e3247862-4aab-4767-aad5-5fdaa62213c0</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">浴衣</span></a></td>
+            <td class="borrowerName" data-label="相手">鈴木さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-11-06">2026-11-06</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>5d834c01-03fd-4d85-aa35-3469cf039f35</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">スーツケース</span></a></td>
+            <td class="borrowerName" data-label="相手">伊藤さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-11-22">2026-11-22</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>49fedea9-47ff-4ddb-8abb-e3cfe70e00bd</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">ゲームソフト</span></a></td>
+            <td class="borrowerName" data-label="相手">渡辺さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-11-23">2026-11-23</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>3db3035c-950e-446a-9447-aebc2c14d666</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">キャンプ道具一式（テント・寝袋・ランタン・折りたたみ椅子・テーブル・焚き火台・クーラーボックスと薪）</span></a></td>
+            <td class="borrowerName" data-label="相手">田中さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-11-28">2026-11-28</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>44a0d1cb-4d39-4015-98fc-f2eb6b58fe30</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">キャンプ用の椅子</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-12-05">2026-12-05</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>fd340301-e957-45eb-bd9d-db25098114bf</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">キャンプ用の椅子</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-12-05">2026-12-05</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>f4d6914a-55ca-4857-ad74-ac63eb673e97</span><a href="loan.html" class="goLoan" title="記録を開く"><span class="itemName">文庫本「坊っちゃん」</span></a></td>
+            <td class="borrowerName" data-label="相手">鈴木さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-12-15">2026-12-15</time></td>
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>d21c8423-da0c-449f-bf46-26ba6cf2cc55</span><a href="loan-returned.html" class="goLoan" title="記録を開く"><span class="itemName">電動ドリル</span></a></td>
+            <td class="borrowerName" data-label="相手">高橋さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-12-15">2026-12-15</time></td>
+            <td><span class="returned" data-returned="true">返してもらった</span></td>
+            <td data-label="返してもらった日"><time class="returnedOn" datetime="2026-12-15">2026-12-15</time></td>
+          </tr>
+          <tr>
+            <td><span class="loanId" hidden>a7bd554a-467f-45f9-a7f6-3d5b55d8ace6</span><a href="loan-returned.html" class="goLoan" title="記録を開く"><span class="itemName">折りたたみ自転車</span></a></td>
+            <td class="borrowerName" data-label="相手">渡辺さん</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="2026-10-30">2026-10-30</time></td>
+            <td><span class="returned" data-returned="true">返してもらった</span></td>
+            <td data-label="返してもらった日"><time class="returnedOn" datetime="2026-12-12">2026-12-12</time></td>
+          </tr>
+        </tbody>
+      </table>
+      <nav>
+        <span class="page">1</span> / <span class="lastPage">2</span>
+        <a href="loanindex-page2.html" class="goLoanIndex" title="一覧を見る">次のページ</a>
+      </nav>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 貸した物の記録</footer>
+</body>
+</html>

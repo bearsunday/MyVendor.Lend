@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doUpdateLoan",
+  "description": "Input for PUT app://self/loan-update. Omitted fields, and an empty lentOn, keep their value.",
+  "type": "object",
+  "required": ["loanId"],
+  "properties": {
+    "loanId": {"type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
+    "itemName": {"type": ["string", "null"], "minLength": 1, "maxLength": 50, "pattern": "\\S"},
+    "borrowerName": {"type": ["string", "null"], "minLength": 1, "maxLength": 50, "pattern": "\\S"},
+    "lentOn": {"anyOf": [{"type": "null"}, {"enum": [""]}, {"type": "string", "format": "date"}]}
+  }
+}

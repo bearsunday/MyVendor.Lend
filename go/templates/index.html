@@ -1,0 +1,44 @@
+{{template "head" "貸した物の一覧"}}    <section class="LoanIndex">
+      <h1>貸した物の一覧</h1>
+      <form method="post" action="/loans" class="doCreateLoan">
+        <label>物の名前 <input type="text" name="itemName" class="itemName" maxlength="50" required></label>
+        <label>相手の名前 <input type="text" name="borrowerName" class="borrowerName" maxlength="50" required></label>
+        <label>貸した日（空なら今日） <input type="date" name="lentOn" class="lentOn" max="{{.Today}}"></label>
+        <button type="submit" title="貸したことを記録する">貸したことを記録する</button>
+      </form>
+{{- if .Loans}}
+      <table>
+        <thead>
+          <tr><th>物の名前</th><th>相手の名前</th><th>貸した日</th><th>返してもらったか</th><th>返してもらった日</th></tr>
+        </thead>
+        <tbody>
+{{- range .Loans}}
+          <tr>
+            <td><span class="loanId" hidden>{{.LoanID}}</span><a href="/loan?loanId={{.LoanID}}" class="goLoan" title="記録を開く"><span class="itemName">{{.ItemName}}</span></a></td>
+            <td class="borrowerName" data-label="相手">{{.BorrowerName}}</td>
+            <td data-label="貸した日"><time class="lentOn" datetime="{{.LentOn}}">{{.LentOn}}</time></td>
+{{- if .Returned}}
+            <td><span class="returned" data-returned="true">返してもらった</span></td>
+            <td data-label="返してもらった日"><time class="returnedOn" datetime="{{.ReturnedOn}}">{{.ReturnedOn}}</time></td>
+{{- else}}
+            <td><span class="returned" data-returned="false">まだ</span></td>
+            <td></td>
+{{- end}}
+          </tr>
+{{- end}}
+        </tbody>
+      </table>
+{{- else}}
+      <p class="noLoan">まだ記録はありません。</p>
+{{- end}}
+      <nav>
+{{- if gt .Page 1}}
+        <a href="/loans?page={{.Prev}}" class="goLoanIndex" title="一覧を見る">前のページ</a>
+{{- end}}
+        <span class="page">{{.Page}}</span> / <span class="lastPage">{{.LastPage}}</span>
+{{- if lt .Page .LastPage}}
+        <a href="/loans?page={{.Next}}" class="goLoanIndex" title="一覧を見る">次のページ</a>
+{{- end}}
+      </nav>
+    </section>
+{{template "foot"}}

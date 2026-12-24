@@ -1,0 +1,6 @@
+*.sqlite*
+__pycache__/
+/go/.gocache/
+/go/.gomodcache/
+/go/bin/
+/go/vendor/

@@ -1,0 +1,4 @@
+#!/bin/sh
+# 貸した物の記録 を起動する。PORT と DB_PATH を環境変数で受け取る。
+cd "$(dirname "$0")" || exit 1
+exec bun run src/server.ts

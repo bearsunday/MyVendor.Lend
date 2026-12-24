@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start the app: PORT (default 8080) on 127.0.0.1, SQLite at DB_PATH.
+cd "$(dirname "$0")" || exit 1
+exec python3 app/lend.py "$@"

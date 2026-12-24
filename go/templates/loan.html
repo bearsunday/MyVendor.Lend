@@ -1,0 +1,40 @@
+{{template "head" "貸した記録"}}    <article class="Loan">
+{{- with .Loan}}
+      <span class="loanId" hidden>{{.LoanID}}</span>
+      <h1 class="itemName">{{.ItemName}}</h1>
+      <dl>
+        <div><dt>相手の名前</dt><dd class="borrowerName">{{.BorrowerName}}</dd></div>
+        <div><dt>貸した日</dt><dd><time class="lentOn" datetime="{{.LentOn}}">{{.LentOn}}</time></dd></div>
+{{- if .Returned}}
+        <div><dt>返してもらったか</dt><dd><span class="returned" data-returned="true">返してもらった</span></dd></div>
+        <div><dt>返してもらった日</dt><dd><time class="returnedOn" datetime="{{.ReturnedOn}}">{{.ReturnedOn}}</time></dd></div>
+{{- else}}
+        <div><dt>返してもらったか</dt><dd><span class="returned" data-returned="false">まだ</span></dd></div>
+{{- end}}
+      </dl>
+{{if .Returned}}
+      <form method="post" action="/loan-undo-return" class="doUndoReturn">
+        <input type="hidden" name="loanId" value="{{.LoanID}}" class="loanId">
+        <button type="submit" title="印を外す">印を外す</button>
+      </form>
+{{else}}
+      <form method="post" action="/loan-return" class="doReturnLoan">
+        <input type="hidden" name="loanId" value="{{.LoanID}}" class="loanId">
+        <button type="submit" title="返してもらった印をつける">返してもらった印をつける</button>
+      </form>
+{{end}}
+      <form method="post" action="/loan-update" class="doUpdateLoan">
+        <input type="hidden" name="loanId" value="{{.LoanID}}" class="loanId">
+        <label>物の名前 <input type="text" name="itemName" value="{{.ItemName}}" class="itemName" maxlength="50" required></label>
+        <label>相手の名前 <input type="text" name="borrowerName" value="{{.BorrowerName}}" class="borrowerName" maxlength="50" required></label>
+        <label>貸した日 <input type="date" name="lentOn" value="{{.LentOn}}" class="lentOn" max="{{$.Today}}"></label>
+        <button type="submit" title="記録を直す">記録を直す</button>
+      </form>
+
+      <form method="post" action="/loan-delete" class="doDeleteLoan">
+        <input type="hidden" name="loanId" value="{{.LoanID}}" class="loanId">
+        <button type="submit" title="記録を消す">記録を消す</button>
+      </form>
+{{- end}}
+    </article>
+{{template "foot"}}

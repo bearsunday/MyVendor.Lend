@@ -1,0 +1,7 @@
+#!/bin/sh
+# Start the app: PORT (listen on 127.0.0.1), DB_PATH (SQLite file).
+set -e
+cd "$(dirname "$0")"
+export GOFLAGS=-mod=vendor GOTOOLCHAIN=local GOCACHE="$PWD/.gocache" GOMODCACHE="$PWD/.gomodcache"
+go build -o bin/lend . >&2
+exec ./bin/lend

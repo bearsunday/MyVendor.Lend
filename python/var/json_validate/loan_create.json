@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doCreateLoan",
+  "description": "Input for POST app://self/loans. An empty or missing lentOn means today (Asia/Tokyo).",
+  "type": "object",
+  "required": ["itemName", "borrowerName"],
+  "properties": {
+    "itemName": {"type": "string", "minLength": 1, "maxLength": 50, "pattern": "\\S"},
+    "borrowerName": {"type": "string", "minLength": 1, "maxLength": 50, "pattern": "\\S"},
+    "lentOn": {"anyOf": [{"type": "null"}, {"enum": [""]}, {"type": "string", "format": "date"}]}
+  }
+}
