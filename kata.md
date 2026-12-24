@@ -71,3 +71,4 @@
 | 失敗の見せ方 | 記録が見つからない 404 と、貸した日が明日以降の 400 は、App の body の `message` ではなく、ページが `partial/Message` で決まりの文と一覧へのリンクを出す。入力の誤り（空・空白だけ・51 文字以上の名前、必須の引数が無い POST、日付の形の違い）は 400、無いパスは 404 で、`QiqErrorModule` が `templates/Error.php` を描く。どちらもエラーの JSON とサーバのパスは出さない。 |
 | 入口 | `/` を開いたら `/loans` へ 303。 |
 | 時刻 | 日付だけを扱い、時刻は持たない。「今日」は `Asia/Tokyo` の日付。 |
+| 画面の言語 | 文言は `Messages`（英語）が持ち、`JapaneseMessages` が日本語に上書きする。`HtmlModule` は日本語を、`en-` のコンテキスト（`EnModule`）は英語を束縛する。ALPS の用語は `title` と同じ語にする。リソースの body と JSON の API は言語で変わらない。英語の ALPS は `en/`、見本データの対訳は `var/fake/en/names.json` に置き、日本語版とのずれは `tests/Language/` が見つける。 |

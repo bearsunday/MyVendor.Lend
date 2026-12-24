@@ -72,8 +72,12 @@
             "LEND_DB_DSN=sqlite:var/db/wasm-en.sqlite3 php bin/seed.php var/fake/en/loan.jsonl"
         ],
         "compile": "php bin/compile.php prod-app",
-        "compile:wasm": "php bin/compile-wasm.php",
+        "compile:wasm": [
+            "php bin/compile-wasm.php en",
+            "php bin/compile-wasm.php"
+        ],
         "doc": "./vendor/bin/apidoc",
+        "doc:en": "./vendor/bin/apidoc -cen/apidoc.xml",
         "test": [
             "@sqlite:test",
             "./vendor/bin/phpunit"
@@ -81,6 +85,7 @@
         "story:accept": "./vendor/bin/story-accept",
         "story:accept:en": "./vendor/bin/story-accept --golden=tests/Story/En/golden --received=var/tmp/story-received-en",
         "story:docs": "./vendor/bin/story-docs --alps=.",
+        "story:docs:en": "./vendor/bin/story-docs --stories=tests/Story/En/Stories.php --golden=tests/Story/En/golden --http-log=tests/Http/log/en/http --html-log=tests/Http/log/en/html --screen-log=tests/Http/log/en/screen --alps=en --out=docs/stories/en",
         "coverage": "php -dzend_extension=xdebug.so -dxdebug.mode=coverage ./vendor/bin/phpunit --coverage-text --coverage-html=build/coverage",
         "pcov": "php -dextension=pcov.so -d pcov.enabled=1 ./vendor/bin/phpunit --coverage-text --coverage-html=build/coverage  --coverage-clover=coverage.xml",
         "cs": "./vendor/bin/phpcs",
@@ -121,10 +126,12 @@
         "setup": "Setup the project",
         "compile": "Compile scripts for the production",
         "doc": "Generate API document",
+        "doc:en": "Generate API document with the English ALPS in docs/en/apidoc/",
         "test": "Run unit tests",
         "story:accept": "Promote received story snapshots into tests/Story/golden/",
         "story:accept:en": "Promote received story snapshots of the English stories into tests/Story/En/golden/",
         "story:docs": "Generate Story Docs in docs/stories/ from the stories and their golden snapshots",
+        "story:docs:en": "Generate the English Story Docs in docs/stories/en/",
         "tests": "Run tests and quality checks",
         "coverage": "Generate test coverage report",
         "pcov": "Generate test coverage report (pcov)",
@@ -139,12 +146,12 @@
         "page": "Request page resource",
         "cache": "Request page resource in dev-cache-cli-hal-app, with a local cache store for development",
         "profile": "Profile page request (customize endpoint as needed)",
-        "fake": "Generate the Fake data in var/fake",
+        "fake": "Generate the Fake data in var/fake, in Japanese and English",
         "schema": "Generate the JSON Schemas from the Fake data",
         "sqlite:up": "Create var/db/lend.sqlite3 with the Fake data",
-        "sqlite:test": "Create var/db/test.sqlite3 with the Fake data for the tests",
-        "sqlite:wasm": "Create var/db/wasm.sqlite3, the sample data of the demo in the browser",
-        "compile:wasm": "Pack the app into app.phar for wasm/ (run `composer sqlite:wasm` and `composer install --no-dev --no-scripts` first)",
+        "sqlite:test": "Create var/db/test.sqlite3 and the English test-en.sqlite3 with the Fake data for the tests",
+        "sqlite:wasm": "Create var/db/wasm.sqlite3 and the English wasm-en.sqlite3, the sample data of the demos in the browser",
+        "compile:wasm": "Pack the app into app.phar and the English app-en.phar for wasm/ (run `composer sqlite:wasm` and `composer install --no-dev --no-scripts` first)",
         "serve:fake": "Start the built-in server with the pages on the Fake data, on port 8081",
         "clean:screens": "Remove the screenshots in var/tmp/screens"
     },

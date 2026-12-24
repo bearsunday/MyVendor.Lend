@@ -11,6 +11,7 @@ on:
       - 'bin/**'
       - 'composer.json'
       - 'docs/**'
+      - 'en/**'
       - 'migrations.php'
       - 'migrations-db.php'
       - 'mock/**'
@@ -56,34 +57,45 @@ jobs:
       - name: Japanese fonts for the screenshots
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Screenshots of the story screens
-        run: ./vendor/bin/story-screens
+        run: |
+          ./vendor/bin/story-screens
+          ./vendor/bin/story-screens --html-log=tests/Http/log/en/html --screen-log=tests/Http/log/en/screen
       # docs/ is the site root, so the stories in docs/storydoc link the diagram as ../alps.html.
       # story-docs shows alps.svg, and on each story the alps.<flow>.svg of its flow-* tag.
       - name: Draw the ALPS state diagrams
         run: |
           asd() { npx --yes --package=@alps-asd/app-state-diagram@^2 asd "$@"; }
-          asd --label title -o docs/alps.html alps.json
-          asd -f svg --label title -o docs/alps.svg alps.json
-          for flow in $(jq -r '[.. | objects | .tag? // empty | splits(" +")] | unique[] | select(startswith("flow-"))' alps.json); do
-            asd -f svg --label title --tag "$flow" -o "docs/alps.$flow.svg" alps.json
-          done
-          cp alps.json tags.html docs/
+          draw() { # <directory of alps.json and tags.html> <output directory>
+            asd --label title -o "$2/alps.html" "$1/alps.json"
+            asd -f svg --label title -o "$2/alps.svg" "$1/alps.json"
+            for flow in $(jq -r '[.. | objects | .tag? // empty | splits(" +")] | unique[] | select(startswith("flow-"))' "$1/alps.json"); do
+              asd -f svg --label title --tag "$flow" -o "$2/alps.$flow.svg" "$1/alps.json"
+            done
+            cp "$1/alps.json" "$1/tags.html" "$2/"
+          }
+          draw . docs
+          draw en docs/en
       - name: Wireframes
         run: cp -R mock/html mock/css docs/mock/
       - name: Story Docs with the logs and the screenshots
-        run: ./vendor/bin/story-docs --alps=docs --out=docs/storydoc
+        run: |
+          ./vendor/bin/story-docs --alps=docs --out=docs/storydoc
+          composer story:docs:en -- --alps=docs/en --out=docs/en/storydoc
       # As BEAR.ApiDoc's reusable workflow does, with the ALPS diagram the API docs link as alps.html beside them.
       - name: API docs
         run: |
           ./vendor/bin/apidoc
-          npx --yes @redocly/cli@2 build-docs docs/apidoc/openapi.json -o docs/apidoc/openapi.html
-          cp docs/alps.html docs/alps.json docs/tags.html docs/apidoc/
-      - name: Compile the app into app.phar
+          ./vendor/bin/apidoc -cen/apidoc.xml
+          for dir in docs docs/en; do
+            npx --yes @redocly/cli@2 build-docs $dir/apidoc/openapi.json -o $dir/apidoc/openapi.html
+            cp $dir/alps.html $dir/alps.json $dir/tags.html $dir/apidoc/
+          done
+      - name: Compile the app into app.phar and app-en.phar
         run: |
           composer sqlite:wasm
           composer install --no-dev --no-scripts --no-interaction --prefer-dist --no-progress
           composer compile:wasm
-      - name: Run app.phar in PHP WebAssembly and bundle it for the browser
+      - name: Run the phars in PHP WebAssembly and bundle them for the browser
         working-directory: wasm
         run: |
           npm ci
@@ -100,7 +112,9 @@ jobs:
         env:
           JEKYLL_ENV: production
       - name: Add the app that runs in the browser
-        run: cp -R wasm/dist _site/play
+        run: |
+          cp -R wasm/dist/ja _site/play
+          cp -R wasm/dist/en _site/en/play
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
