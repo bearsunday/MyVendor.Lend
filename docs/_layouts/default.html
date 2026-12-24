@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ page.site_title }}</title>
   <style>
     :root { color-scheme: light dark; --border: #d9e2ec; --panel: #f8fafc; --code: #f3f6f9; }
     @media (prefers-color-scheme: dark) { :root { --border: #374151; --panel: #1f2937; --code: #0f172a; } }
@@ -20,11 +20,11 @@
 <body>
   <header>
     <nav>
-      <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-      <a href="{{ '/play/' | relative_url }}">Try it</a>
-      <a href="{{ '/apidoc/' | relative_url }}">API docs</a>
-      <a href="{{ '/storydoc/' | relative_url }}">Story Docs</a>
-      <a href="{{ '/alps.html' | relative_url }}">ALPS</a>
+      <a href="{{ page.root | relative_url }}">{{ page.site_title }}</a>
+      <a href="{{ page.root | relative_url }}play/">Try it</a>
+      <a href="{{ page.root | relative_url }}apidoc/">API docs</a>
+      <a href="{{ page.root | relative_url }}storydoc/">Story Docs</a>
+      <a href="{{ page.root | relative_url }}alps.html">ALPS</a>
     </nav>
   </header>
   <main>

@@ -14,6 +14,9 @@
     <testsuite name="service">
       <directory>tests/Service</directory>
     </testsuite>
+    <testsuite name="language">
+      <directory>tests/Language</directory>
+    </testsuite>
   </testsuites>
   <source>
     <include>

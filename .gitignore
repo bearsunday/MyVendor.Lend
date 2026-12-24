@@ -28,6 +28,8 @@ phpunit.xml
 /composer.lock
 /preload.php
 /app.phar
+/app-en.phar
+/en/alps.html
 /docs/storydoc/
 /docs/apidoc/
 /docs/alps.html
@@ -35,6 +37,8 @@ phpunit.xml
 /docs/alps.*.svg
 /docs/alps.json
 /docs/tags.html
+/docs/en/*
+!/docs/en/index.md
 /docs/mock/html/
 /docs/mock/css/
 /docs/Gemfile.lock

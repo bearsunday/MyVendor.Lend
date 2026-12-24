@@ -1,0 +1,55 @@
+{
+  "$schema": "https://alps-io.github.io/schemas/alps.json",
+  "alps": {
+    "title": "Lending Log",
+    "doc": {"value": "Keep what you lent and to whom, and see what has not come back first. One person uses it."},
+    "link": [{"rel": "tag", "href": "tags.html"}],
+    "descriptor": [
+      {"id": "loanId", "title": "Loan ID", "def": "https://schema.org/identifier"},
+      {"id": "itemName", "title": "Item", "def": "https://schema.org/name", "doc": {"value": "Required. Up to 50 characters."}},
+      {"id": "borrowerName", "title": "Borrower", "def": "https://schema.org/name", "doc": {"value": "Required. Up to 50 characters. Only the user sees it."}},
+      {"id": "lentOn", "title": "Lent on", "doc": {"value": "A date only. Today if left empty. A future day cannot be chosen."}},
+      {"id": "returned", "title": "Returned?"},
+      {"id": "returnedOn", "title": "Returned on", "doc": {"value": "The day it was marked (date in Japan). Empty if not yet."}},
+      {"id": "page", "title": "Page number"},
+      {"id": "lastPage", "title": "Last page number"},
+      {"id": "noLoan", "title": "Text when there is no loan", "doc": {"value": "Shown in the list when there is no loan: \"No loans yet.\""}},
+
+      {"id": "LoanIndex", "title": "Things I lent", "doc": {"value": "Items not yet returned come first, oldest loan first; returned items follow, latest return first. 20 to a page."}, "descriptor": [
+        {"href": "#loanId"},
+        {"href": "#itemName"},
+        {"href": "#borrowerName"},
+        {"href": "#lentOn"},
+        {"href": "#returned"},
+        {"href": "#returnedOn"},
+        {"href": "#page"},
+        {"href": "#lastPage"},
+        {"href": "#noLoan"},
+        {"href": "#goLoan"},
+        {"href": "#doCreateLoan"},
+        {"href": "#goLoanIndex"}
+      ]},
+      {"id": "Loan", "title": "Loan", "descriptor": [
+        {"href": "#loanId"},
+        {"href": "#itemName"},
+        {"href": "#borrowerName"},
+        {"href": "#lentOn"},
+        {"href": "#returned"},
+        {"href": "#returnedOn"},
+        {"href": "#doUpdateLoan"},
+        {"href": "#doReturnLoan"},
+        {"href": "#doUndoReturn"},
+        {"href": "#doDeleteLoan"},
+        {"href": "#goLoanIndex"}
+      ]},
+
+      {"id": "goLoanIndex", "type": "safe", "rt": "#LoanIndex", "title": "View the list", "doc": {"value": "page moves to the next page."}, "tag": "actor-user feature-loan flow-user-chase-unreturned flow-user-undo-returned flow-user-remove-loan", "descriptor": [{"href": "#page"}]},
+      {"id": "goLoan", "type": "safe", "rt": "#Loan", "title": "Open the loan", "tag": "actor-user feature-loan flow-user-chase-unreturned flow-user-mark-returned flow-user-undo-returned flow-user-correct-loan flow-user-remove-loan", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doCreateLoan", "type": "unsafe", "rt": "#Loan", "title": "Record a loan", "doc": {"value": "Creates one loan that is not yet returned. The same item and borrower can be recorded again."}, "tag": "actor-user feature-loan flow-user-keep-loan", "descriptor": [{"href": "#itemName"}, {"href": "#borrowerName"}, {"href": "#lentOn"}]},
+      {"id": "doUpdateLoan", "type": "idempotent", "rt": "#Loan", "title": "Edit the loan", "doc": {"value": "Fields not sent stay as they were. Whether it was returned does not change."}, "tag": "actor-user feature-loan flow-user-correct-loan", "descriptor": [{"href": "#loanId"}, {"href": "#itemName"}, {"href": "#borrowerName"}, {"href": "#lentOn"}]},
+      {"id": "doReturnLoan", "type": "idempotent", "rt": "#Loan", "title": "Mark as returned", "doc": {"value": "Today becomes the returned date. Repeating it does not change the date."}, "tag": "actor-user feature-return flow-user-mark-returned flow-user-undo-returned", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doUndoReturn", "type": "idempotent", "rt": "#Loan", "title": "Remove the mark", "doc": {"value": "Clears the returned date. Nothing changes for an item without the mark."}, "tag": "actor-user feature-return flow-user-undo-returned", "descriptor": [{"href": "#loanId"}]},
+      {"id": "doDeleteLoan", "type": "idempotent", "rt": "#LoanIndex", "title": "Delete the loan", "doc": {"value": "A deleted loan cannot be restored."}, "tag": "actor-user feature-loan flow-user-remove-loan", "descriptor": [{"href": "#loanId"}]}
+    ]
+  }
+}

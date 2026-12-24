@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Lending Log: tag vocabulary</title></head>
+<body>
+  <h1>Lending Log: tag vocabulary</h1>
+  <p>The tags that <a href="alps.json"><code>alps.json</code></a> uses in <code>tag</code>. The format is the <a href="https://github.com/alps-asd/app-state-diagram/blob/v2.4.0/docs/tag-vocabulary.md">ALPS Tag Vocabulary</a> of asd. Each tag is the <code>id</code> of a <code>&lt;dt&gt;</code>.</p>
+
+  <section data-facet="actor">
+    <h2>Actors (<code>actor-*</code>)</h2>
+    <dl>
+      <dt id="actor-user">User</dt><dd>Records the things they lent and keeps track of whether they came back. One person uses it.</dd>
+    </dl>
+  </section>
+
+  <section data-facet="flow">
+    <h2>Stories (<code>flow-*</code>)</h2>
+    <p>The transitions a user follows to reach one goal, including the cases where the user is refused on the way.</p>
+    <dl>
+      <dt id="flow-user-keep-loan" data-actor="user" data-spans="feature-loan">Keep a record of a loan</dt>
+      <dd>The user writes the item, the borrower and the lent date, and records the loan.
+        <p data-role="goal">The item is on record as not yet returned.</p>
+        <p data-role="evidence">The new loan shows the item, the borrower and the lent date, and its returned date is empty. The lent date is today if left empty. An empty name, a name of 51 characters or more, or a lent date after today is refused.</p>
+      </dd>
+      <dt id="flow-user-chase-unreturned" data-actor="user" data-spans="feature-loan">Start with the items not yet returned</dt>
+      <dd>The user opens the list, finds an item that has been out for a long time, and opens it.
+        <p data-role="goal">The top of the list shows whom to ask first.</p>
+        <p data-role="evidence">In the list, items not yet returned come first, oldest loan first. Returned items follow, latest return first. A page shows up to 20.</p>
+      </dd>
+      <dt id="flow-user-mark-returned" data-actor="user" data-spans="feature-loan feature-return">Mark a loan as returned</dt>
+      <dd>The user marks an item that came back. Marking it again changes nothing.
+        <p data-role="goal">Returned items are told apart from the ones still out.</p>
+        <p data-role="evidence">The marked loan shows today as its returned date. Marking it again keeps the first date.</p>
+      </dd>
+      <dt id="flow-user-undo-returned" data-actor="user" data-spans="feature-loan feature-return">Remove a mark put by mistake</dt>
+      <dd>The user removes a mark put by mistake.
+        <p data-role="goal">An item that has not come back is not overlooked.</p>
+        <p data-role="evidence">The returned date is gone from the loan, and the list shows it among the items not yet returned.</p>
+      </dd>
+      <dt id="flow-user-correct-loan" data-actor="user" data-spans="feature-loan">Correct a mistake in a loan</dt>
+      <dd>The user corrects the item, the borrower or the lent date.
+        <p data-role="goal">The loan matches what was really lent, to whom, and when.</p>
+        <p data-role="evidence">Corrected fields show their new values. The other fields, and whether it was returned, stay as they were. An empty name, a name of 51 characters or more, or a lent date after today is refused.</p>
+      </dd>
+      <dt id="flow-user-remove-loan" data-actor="user" data-spans="feature-loan">Delete a loan no longer needed</dt>
+      <dd>The user deletes one loan that is no longer needed.
+        <p data-role="goal">Only the loans that are needed stay in the list.</p>
+        <p data-role="evidence">The deleted loan is not in the list, and opening it shows "That loan was not found."</p>
+      </dd>
+    </dl>
+  </section>
+
+  <section data-facet="feature">
+    <h2>Features (<code>feature-*</code>)</h2>
+    <p>Groups of functions for narrowing the diagram. Each transition that changes state belongs to exactly one feature.</p>
+    <dl>
+      <dt id="feature-loan">Loans</dt><dd>The list, a single loan, and creating, editing and deleting a loan.</dd>
+      <dt id="feature-return">Returned mark</dt><dd>Putting and removing the returned mark.</dd>
+    </dl>
+  </section>
+</body>
+</html>

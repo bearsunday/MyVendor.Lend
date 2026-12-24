@@ -1,0 +1,39 @@
+link_request get 'app://self/loans#link=self:goLoan,self:doReturnLoan'
+├── uri: app://self/loans
+├── method: GET
+├── links[0]: self:goLoan
+├── links[1]: self:doReturnLoan
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/loan-return?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3'
+│   ├── uri: app://self/loan-return
+│   ├── method: PUT
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/loan?loanId=bdabe9fc-4307-4fae-a022-38cd8c5067a3'
+│   ├── uri: app://self/loan
+│   ├── method: GET
+│   ├── params.loanId: bdabe9fc-4307-4fae-a022-38cd8c5067a3
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

@@ -7,6 +7,7 @@ namespace MyVendor\Lend\Fake;
 use MyVendor\Lend\Entity\Loan;
 use MyVendor\Lend\Factory\LoanFactory;
 use Override;
+use Ray\Di\Di\Named;
 use Ray\MediaQuery\Exception\LogicException;
 use Ray\MediaQuery\FetchInterface;
 use Ray\MediaQuery\PagesInterface;
@@ -19,7 +20,6 @@ use function array_is_list;
 use function array_map;
 use function array_values;
 use function count;
-use function dirname;
 use function file;
 use function in_array;
 use function is_array;
@@ -31,7 +31,7 @@ use const FILE_SKIP_EMPTY_LINES;
 use const JSON_THROW_ON_ERROR;
 
 /**
- * var/fake/loan.jsonl as an in-memory table, answering each SQL id of var/db/sql.
+ * loan.jsonl of var/fake as an in-memory table, answering each SQL id of var/db/sql.
  *
  * @psalm-type LoanRow = array{loanId: string, itemName: string, borrowerName: string, lentOn: string, returnedOn: string|null}
  */
@@ -50,8 +50,10 @@ final class FakeSqlQuery implements SqlQueryInterface
 
     public function __construct(
         private readonly LoanFactory $loanFactory,
+        #[Named('fake_dir')]
+        string $fakeDir,
     ) {
-        $path = dirname(__DIR__, 2) . '/var/fake/loan.jsonl';
+        $path = $fakeDir . '/loan.jsonl';
         /** @var list<LoanRow> $loans */
         $loans = array_map(
             static function (string $line) use ($path): array {

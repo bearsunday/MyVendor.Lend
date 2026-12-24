@@ -5,6 +5,7 @@ declare(strict_types=1);
 /**
  * Generates var/fake/: the table loan.jsonl (rows of the database) and one response sample per schema
  * (<schema>.json). Deterministic: mt_srand(42) and a fixed "today".
+ * var/fake/en/loan.jsonl is the same table with the names of var/fake/en/names.json.
  */
 
 mt_srand(42);
@@ -102,6 +103,12 @@ $writeTable = static function (string $name, array $rows) use ($out): void {
     file_put_contents($out . '/' . $name, $lines);
 };
 $writeTable('loan.jsonl', $loans);
+$names = json_decode((string) file_get_contents($out . '/en/names.json'), true, 512, JSON_THROW_ON_ERROR);
+$english = static fn (string $name): string => $names[$name] ?? throw new RuntimeException("{$name} is not in var/fake/en/names.json");
+$writeTable('en/loan.jsonl', array_map(
+    static fn (array $l): array => array_replace($l, ['itemName' => $english($l['itemName']), 'borrowerName' => $english($l['borrowerName'])]),
+    $loans,
+));
 $write('loan.json', $loanSample($ordered[0]));
 $write('loanIndex.json', $loanIndex);
 

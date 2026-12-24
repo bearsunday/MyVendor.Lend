@@ -4,7 +4,7 @@
   "description": "Runs the Lend app.phar in the browser with php-cgi-wasm",
   "type": "module",
   "scripts": {
-    "smoke": "node smoke.mjs",
+    "smoke": "node smoke.mjs ja && node smoke.mjs en",
     "build": "node build.mjs"
   },
   "dependencies": {

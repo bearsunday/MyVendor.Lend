@@ -6,5 +6,5 @@
 ?>
 {{ setLayout('layout/Default') }}
 <?php if (isset($message)): ?>
-  {{= render('partial/Message', ['message' => isset($lentOn) ? badInput() : loanNotFound()]) }}
+  {{= render('partial/Message', ['message' => isset($lentOn) ? messages()->badInput : messages()->loanNotFound]) }}
 <?php endif ?>
