@@ -1,10 +1,10 @@
 <?php
 /** @var int $code */
 $sentence = match ($code) {
-    400 => $this->badInput(),
-    403 => 'この操作は受け付けられませんでした。画面を開き直してから、もう一度お試しください。',
-    404 => 'そのページはありません。',
-    default => 'うまくいきませんでした。しばらくしてから、もう一度お試しください。',
+    400 => $this->messages()->badInput,
+    403 => $this->messages()->forbidden,
+    404 => $this->messages()->pageNotFound,
+    default => $this->messages()->serverError,
 };
 ?>
 {{ setLayout('layout/Default') }}
