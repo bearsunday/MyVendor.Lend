@@ -60,12 +60,16 @@
         "sqlite:test": [
             "rm -f var/db/test.sqlite3",
             "LEND_DB_DSN=sqlite:var/db/test.sqlite3 ./vendor/bin/doctrine-migrations migrate --no-interaction",
-            "LEND_DB_DSN=sqlite:var/db/test.sqlite3 php bin/seed.php"
+            "cp var/db/test.sqlite3 var/db/test-en.sqlite3",
+            "LEND_DB_DSN=sqlite:var/db/test.sqlite3 php bin/seed.php",
+            "LEND_DB_DSN=sqlite:var/db/test-en.sqlite3 php bin/seed.php var/fake/en/loan.jsonl"
         ],
         "sqlite:wasm": [
             "rm -f var/db/wasm.sqlite3",
             "LEND_DB_DSN=sqlite:var/db/wasm.sqlite3 ./vendor/bin/doctrine-migrations migrate --no-interaction",
-            "LEND_DB_DSN=sqlite:var/db/wasm.sqlite3 php bin/seed.php"
+            "cp var/db/wasm.sqlite3 var/db/wasm-en.sqlite3",
+            "LEND_DB_DSN=sqlite:var/db/wasm.sqlite3 php bin/seed.php",
+            "LEND_DB_DSN=sqlite:var/db/wasm-en.sqlite3 php bin/seed.php var/fake/en/loan.jsonl"
         ],
         "compile": "php bin/compile.php prod-app",
         "compile:wasm": "php bin/compile-wasm.php",
@@ -75,6 +79,7 @@
             "./vendor/bin/phpunit"
         ],
         "story:accept": "./vendor/bin/story-accept",
+        "story:accept:en": "./vendor/bin/story-accept --golden=tests/Story/En/golden --received=var/tmp/story-received-en",
         "story:docs": "./vendor/bin/story-docs --alps=.",
         "coverage": "php -dzend_extension=xdebug.so -dxdebug.mode=coverage ./vendor/bin/phpunit --coverage-text --coverage-html=build/coverage",
         "pcov": "php -dextension=pcov.so -d pcov.enabled=1 ./vendor/bin/phpunit --coverage-text --coverage-html=build/coverage  --coverage-clover=coverage.xml",
@@ -118,6 +123,7 @@
         "doc": "Generate API document",
         "test": "Run unit tests",
         "story:accept": "Promote received story snapshots into tests/Story/golden/",
+        "story:accept:en": "Promote received story snapshots of the English stories into tests/Story/En/golden/",
         "story:docs": "Generate Story Docs in docs/stories/ from the stories and their golden snapshots",
         "tests": "Run tests and quality checks",
         "coverage": "Generate test coverage report",

@@ -1,0 +1,24 @@
+link_request get 'app://self/loans#link=self:doCreateLoan'
+├── uri: app://self/loans
+├── method: GET
+├── links[0]: self:doCreateLoan
+├── resource_request get 'app://self/loans'
+│   ├── uri: app://self/loans
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/loans?itemName=Microwave+oven&borrowerName=Suzuki&lentOn=2099-12-31'
+│   ├── uri: app://self/loans
+│   ├── method: POST
+│   ├── params.itemName: Microwave oven
+│   ├── params.borrowerName: Suzuki
+│   ├── params.lentOn: 2099-12-31
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 400
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 400
+    └── durationMs: [volatile]
